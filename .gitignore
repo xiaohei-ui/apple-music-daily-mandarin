@@ -1,0 +1,7 @@
+# 私有密钥文件，绝不提交到 Git 仓库
+secrets/
+*.token
+.env
+logs/
+__pycache__/
+*.pyc
