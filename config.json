@@ -1,0 +1,36 @@
+{
+  "target_count": 30,
+  "apple_music_country": "cn",
+  "history_days": 14,
+  "max_per_artist": 2,
+  "max_playlists_to_fetch": 8,
+  "prefer_mandarin_only": true,
+  "exclude_keywords": [
+    "伴奏",
+    "纯音乐",
+    "DJ",
+    "dj",
+    "Remix",
+    "remix",
+    "慢摇",
+    "铃声",
+    "卡拉OK",
+    "0.8x",
+    "0.85x",
+    "1.2x",
+    "sped up",
+    "Sped Up",
+    "Nightcore",
+    "翻唱",
+    "吉他谱",
+    "片段",
+    "试听"
+  ],
+  "fallback_netease_playlists": [
+    { "id": "3778678", "name": "网易云热歌榜" },
+    { "id": "3779629", "name": "网易云新歌榜" },
+    { "id": "19723756", "name": "网易云飙升榜" },
+    { "id": "2884035", "name": "网易云原创榜" }
+  ],
+  "custom_netease_playlists": []
+}
