@@ -314,8 +314,13 @@ class AppleMusicClient:
             try:
                 with self._opener.open(req, timeout=timeout) as resp:
                     self._last_req = time.time()
-                    raw = resp.read().decode("utf-8", errors="replace")
-                    return resp.status, (json.loads(raw) if raw else {})
+                    raw = resp.read().decode("utf-8", errors="replace").strip()
+                    if not raw:
+                        return resp.status, {}
+                    try:
+                        return resp.status, json.loads(raw)
+                    except ValueError:
+                        return resp.status, {}
             except urllib.error.HTTPError as e:
                 self._last_req = time.time()
                 code = e.code
@@ -491,7 +496,11 @@ class AppleMusicClient:
 
         items = data.get("data") or []
         if not items:
-            raise RuntimeError("创建歌单未返回 ID")
+            time.sleep(1.0)
+            existing = self.find_existing_playlist(name, folder_id=folder_id)
+            if existing:
+                return existing
+            raise RuntimeError("创建歌单未返回 ID（HTTP {}）".format(code))
         pl = items[0]
         if track_ids and folder_id:
             time.sleep(0.6)
