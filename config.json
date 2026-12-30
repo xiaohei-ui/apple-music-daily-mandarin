@@ -1,6 +1,14 @@
 {
   "target_count": 30,
   "apple_music_country": "cn",
+  "apple_music_sync": {
+    "enabled": true,
+    "playlist_folder_name": "每日国语推荐",
+    "playlist_prefix": "每日国语推荐",
+    "playlist_description": "网易云华语精选自动同步（每日30首）",
+    "skip_if_exists": true,
+    "min_interval_sec": 0.65
+  },
   "history_days": 14,
   "max_per_artist": 2,
   "max_playlists_to_fetch": 8,
