@@ -21,7 +21,9 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Generate today's 30 Mandarin songs
+      - name: Generate and sync today's 30 Mandarin songs to Apple Music
+        env:
+          APPLE_MUSIC_USER_TOKEN: ${{ secrets.APPLE_MUSIC_USER_TOKEN }}
         run: python generate_daily.py
 
       - name: Commit and push updated playlist
